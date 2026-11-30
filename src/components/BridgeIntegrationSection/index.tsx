@@ -1,15 +1,19 @@
 import { useState, useEffect } from "react";
+
 import { Badge, Button, Card, Notification, Icon } from "@stellar/design-system";
 
+import { BridgeAccountDetails } from "@/components/BridgeAccountDetails";
+import { BridgeFaqModal } from "@/components/BridgeFaqModal";
+import { BridgePaymentMethods } from "@/components/BridgePaymentMethods";
+import { BridgeStatusTracker } from "@/components/BridgeStatusTracker";
+import { ErrorWithExtras } from "@/components/ErrorWithExtras";
 import { InfoTooltip } from "@/components/InfoTooltip";
 import { LoadingContent } from "@/components/LoadingContent";
-import { BridgeFaqModal } from "@/components/BridgeFaqModal";
-import { BridgeStatusTracker } from "@/components/BridgeStatusTracker";
-import { BridgeAccountDetails } from "@/components/BridgeAccountDetails";
-import { BridgePaymentMethods } from "@/components/BridgePaymentMethods";
+
+import { getBridgeErrorMessage } from "@/constants/bridgeIntegration";
 
 import { useBridgeIntegration } from "@/apiQueries/useBridgeIntegration";
-import { getBridgeErrorMessage } from "@/constants/bridgeIntegration";
+import { useUpdateBridgeIntegration } from "@/apiQueries/useUpdateBridgeIntegration";
 
 import { BridgeIntegration, BridgeIntegrationStatusType } from "@/types";
 
@@ -26,6 +30,19 @@ export const BridgeIntegrationSection = ({
 }: BridgeIntegrationSectionProps) => {
   const { data: integration, isLoading, error, refetch } = useBridgeIntegration();
   const [showFaqModal, setShowFaqModal] = useState(false);
+  const {
+    mutateAsync: updateBridgeIntegration,
+    isPending: isRedirecting,
+    error: redirectError,
+  } = useUpdateBridgeIntegration();
+
+  const handleRedirectVirtualAccount = async () => {
+    try {
+      await updateBridgeIntegration({ status: "READY_FOR_DEPOSIT" });
+    } catch {
+      // Shown below the warning via redirectError
+    }
+  };
 
   // Note: Page Visibility API is used here because users are redirected
   // to external Bridge KYC pages outside our app's control.
@@ -163,18 +180,56 @@ export const BridgeIntegrationSection = ({
           );
         }
 
+        const isDeactivated = virtualAccount.status === "deactivated";
+
         return (
           <div className="BridgeIntegration">
             <div className="BridgeIntegration__account">
               <div className="BridgeIntegration__accountHeader">
                 <div className="Note">Virtual USD Deposit Account</div>
-                <Badge variant="success">Active</Badge>
+                <Badge variant={isDeactivated ? "error" : "success"}>
+                  {isDeactivated ? "Deactivated" : "Active"}
+                </Badge>
               </div>
+
+              {accountData.destination_mismatch ? (
+                <Notification
+                  variant="warning"
+                  title="Deposits are not reaching your default account"
+                  isFilled={true}
+                >
+                  <div className="BridgeIntegration__warning">
+                    <div>
+                      This virtual account is linked to a Stellar address that isn&apos;t your
+                      default distribution account (see &quot;Linked Stellar account&quot; below).
+                      Link the default account so new USDC deposits arrive there.
+                    </div>
+                    <Button
+                      size="md"
+                      variant="tertiary"
+                      onClick={handleRedirectVirtualAccount}
+                      isLoading={isRedirecting}
+                    >
+                      Link default account
+                    </Button>
+                  </div>
+                </Notification>
+              ) : null}
+
+              {redirectError ? (
+                <Notification
+                  variant="error"
+                  title="Couldn't link the default account"
+                  isFilled={true}
+                >
+                  <ErrorWithExtras appError={redirectError} />
+                </Notification>
+              ) : null}
 
               <div className="Note">
                 Deposits to this account will automatically convert to USDC on Stellar and be
-                deposited in your distribution account. Processing typically takes 1-2 business
-                days.
+                deposited in your default distribution account. Processing typically takes 1-2
+                business days.
               </div>
 
               <BridgeAccountDetails virtualAccount={virtualAccount} />
