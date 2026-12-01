@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- Warn when Bridge virtual account is linked to the wrong Stellar account. [#XXX](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/XXX)
+- Warn when Bridge virtual account is linked to the wrong Stellar account. [#639](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/639)
 
 ## [7.1.0](https://github.com/stellar/stellar-disbursement-platform-frontend/releases/tag/7.1.0) ([diff](https://github.com/stellar/stellar-disbursement-platform-frontend/compare/7.0.0...7.1.0))
 
