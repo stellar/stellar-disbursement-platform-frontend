@@ -216,7 +216,7 @@ export const BridgeIntegrationSection = ({
                 </Notification>
               ) : null}
 
-              {redirectError ? (
+              {accountData.destination_mismatch && redirectError ? (
                 <Notification
                   variant="error"
                   title="Couldn't link the default account"
