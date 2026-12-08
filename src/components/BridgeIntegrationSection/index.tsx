@@ -200,9 +200,9 @@ export const BridgeIntegrationSection = ({
                 >
                   <div className="BridgeIntegration__warning">
                     <div>
-                      This virtual account is linked to a Stellar address that isn&apos;t your
-                      default distribution account (see &quot;Linked Stellar account&quot; below).
-                      Link the default account so new USDC deposits arrive there.
+                      This virtual account is linked to a Stellar address that isn’t your default
+                      distribution account (see “Linked Stellar account” below). Link the default
+                      account so new USDC deposits arrive there.
                     </div>
                     <Button
                       size="md"
