@@ -1163,7 +1163,14 @@ export interface BridgeIntegration {
       bank_routing_number: string;
       payment_rails: string[];
     };
+    destination: {
+      payment_rail: string;
+      currency: string;
+      address: string;
+      blockchain_memo?: string;
+    };
   };
+  destination_mismatch?: boolean;
 }
 
 export interface BridgeIntegrationUpdate {

@@ -19,7 +19,7 @@ export const BridgeAccountDetails = ({ virtualAccount }: BridgeAccountDetailsPro
     return null;
   }
 
-  const { source_deposit_instructions } = virtualAccount;
+  const { source_deposit_instructions, destination } = virtualAccount;
 
   return (
     <div className="BridgeAccountDetails">
@@ -61,6 +61,11 @@ export const BridgeAccountDetails = ({ virtualAccount }: BridgeAccountDetailsPro
           <div className="BridgeAccountDetails__field">
             <div className="BridgeAccountDetails__label">Routing number</div>
             <CopyValItem value={source_deposit_instructions.bank_routing_number} />
+          </div>
+
+          <div className="BridgeAccountDetails__field">
+            <div className="BridgeAccountDetails__label">Linked Stellar account</div>
+            <CopyValItem value={destination.address} />
           </div>
         </div>
       </div>
