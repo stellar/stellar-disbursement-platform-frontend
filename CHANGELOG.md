@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [7.2.0](https://github.com/stellar/stellar-disbursement-platform-frontend/releases/tag/7.2.0) ([diff](https://github.com/stellar/stellar-disbursement-platform-frontend/compare/7.1.0...7.2.0))
+
 ### Added
 
 - Warn embedded wallet receivers when passkey is not backup-eligible. [#632](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/632)
@@ -15,6 +17,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Gate receiver create and edit buttons by role. [#634](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/634)
 - Align disbursement CSV parsing with the backend. [#637](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/637)
 - Warn when Bridge virtual account is linked to the wrong Stellar account. [#639](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/639)
+
+### Security and Dependencies
+
+- Bump `minimatch` from 3.1.2 to 3.1.5. [#625](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/625)
+- Bump `picomatch` from 2.3.1 to 2.3.2. [#626](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/626)
+- Bump `bn.js` from 4.12.2 to 4.12.5. [#627](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/627)
+- Bump `docker/login-action` from 4.6.0 to 4.8.0 in the all-actions group. [#628](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/628), [#635](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/635)
+- Bump `follow-redirects` from 1.16.1 to 1.16.3. [#631](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/631)
+- Bump `qs` from 6.16.0 to 6.17.1. [#638](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/638)
+- Bump `actions/setup-node` from 7.1.0 to 7.2.0 in the all-actions group. [#640](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/640)
+- Bump `cross-spawn` from 7.0.6 to 7.1.2. [#641](https://github.com/stellar/stellar-disbursement-platform-frontend/pull/641)
 
 ## [7.1.0](https://github.com/stellar/stellar-disbursement-platform-frontend/releases/tag/7.1.0) ([diff](https://github.com/stellar/stellar-disbursement-platform-frontend/compare/7.0.0...7.1.0))
 
