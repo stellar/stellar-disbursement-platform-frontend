@@ -48,6 +48,7 @@
   &__value,
   &__address {
     color: var(--sds-clr-gray-12);
+    overflow-wrap: anywhere;
   }
 
   &__address {
