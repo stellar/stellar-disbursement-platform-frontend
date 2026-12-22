@@ -6,7 +6,8 @@ export const validateIP = (ip: string): boolean => {
     if (parts.length !== 2) return false;
 
     const [ipPart, maskPart] = parts;
-    const mask = parseInt(maskPart, 10);
+    if (!/^(0|[1-9]\d*)$/.test(maskPart)) return false;
+    const mask = Number(maskPart);
 
     if (!isValidIPAddress(ipPart)) return false;
 
